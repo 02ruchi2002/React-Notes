@@ -28,7 +28,7 @@ const Home = () =>{
                             <td>{item.name}</td>
                             <td>{item.email}</td>
                             <td>
-                                <button>edit</button>
+                                <Link to={`/update/${item.id}`}>Edit</Link>
                                 <button>delete</button>
                             </td>
                         </tr>
