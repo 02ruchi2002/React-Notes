@@ -1,6 +1,7 @@
-import { useParams } from "react-router-dom"
-import {useSelector} from 'react-redux'
+import { useNavigate, useParams } from "react-router-dom"
+import {useDispatch, useSelector} from 'react-redux'
 import { useState } from "react"
+import { updateUser } from "../redux/Slice/userSlice"
 
 
 const Update = () =>{
@@ -12,8 +13,19 @@ const Update = () =>{
      const [uname,setName] = useState(name)
     const [uemail,setEmail] = useState(email)
 
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
     const handleUpdate = (e) =>{
          e.preventDefault()
+         dispatch(updateUser(
+            {
+            id:id,
+            name:uname,
+            email:uemail
+         }
+         ))
+         navigate('/')
     }
 
     return(

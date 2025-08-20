@@ -17,3 +17,5 @@ ____________________REDUX________________
 3. createSlice                 @reduxjs/toolkit
 
 4. useSelector                 react-redux
+
+5. dispatch                   react-redux

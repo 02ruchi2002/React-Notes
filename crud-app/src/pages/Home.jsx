@@ -1,12 +1,17 @@
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
+import { deleteUser } from '../redux/Slice/userSlice'
 
 
 const Home = () =>{
 
     const {user} = useSelector((state)=>state)
+    const dispatch = useDispatch()
 
-    console.log("user",user)
+    const handleDelete = (id) =>{
+         dispatch(deleteUser({id:id}))
+    }
+
     return(
       <div>
         <h3>crud app with jason server</h3>
@@ -29,7 +34,7 @@ const Home = () =>{
                             <td>{item.email}</td>
                             <td>
                                 <Link to={`/update/${item.id}`}>Edit</Link>
-                                <button>delete</button>
+                                <button onClick={()=>handleDelete(user.id)}>delete</button>
                             </td>
                         </tr>
                     ))
